@@ -1,8 +1,10 @@
+
 import { useEffect, useMemo, useState } from 'react'
 import { useAuth } from './contexts/AuthContext'
 import { supabase } from './lib/supabase'
 import Login from './components/Login'
 import SoaPage from './components/SoaPage'
+import ImprovementActionsPage from './components/ImprovementActionsPage'
 import './App.css'
 
 const navigation = [
@@ -491,16 +493,6 @@ function App() {
                 Consulta y gestiona la seguridad de tu sistema de información.
               </p>
             </div>
-
-            {activeOrganization && canManageOrganization && (
-              <button
-                className="primary-button"
-                type="button"
-                onClick={() => setActivePage('Acciones de mejora')}
-              >
-                + Nueva acción
-              </button>
-            )}
           </section>
 
           {signOutError && (
@@ -525,6 +517,12 @@ function App() {
             </section>
           ) : activePage === 'Declaración de aplicabilidad' ? (
             <SoaPage
+              organizationId={activeOrganization.id}
+              userId={profile.id}
+              canManageOrganization={canManageOrganization}
+            />
+          ) : activePage === 'Acciones de mejora' ? (
+            <ImprovementActionsPage
               organizationId={activeOrganization.id}
               userId={profile.id}
               canManageOrganization={canManageOrganization}
